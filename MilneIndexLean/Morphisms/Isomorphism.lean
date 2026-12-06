@@ -1,19 +1,20 @@
-import MilneIndexLean.Basic
 import MilneIndexLean.Morphisms.Homomorphism
+
+/-!
+# Isomorphisms
+
+Group isomorphisms `G ≃ᵍ H` (bijective homomorphisms), and `G ≅ᵍ H`: `G` and `H` are isomorphic.
+-/
 
 universe u
 
-variable  {G H: Type u} [MyGroup G] [MyGroup H]
+/-- An isomorphism of groups: a homomorphism that is both surjective and injective. -/
+structure MyGroupIso (G H : Type u) [MyGroup G] [MyGroup H]
+    extends MyGroupSurjHom G H, MyGroupInjHom G H
 
-
-section MyGroupIso
-
-structure MyGroupIso (G H: Type u) [MyGroup G] [MyGroup H] 
-  extends MyGroupSurjHom G H, MyGroupInjHom G H where
-
-def MyGroupIsomorphic (G H : Type u)[MyGroup G] [MyGroup H]: Prop :=
+/-- `G` and `H` are isomorphic if there is an isomorphism `G ≃ᵍ H`. -/
+def MyGroupIsomorphic (G H : Type u) [MyGroup G] [MyGroup H] : Prop :=
   Nonempty (MyGroupIso G H)
 
-infixl:25 " ≃ᵍ " => MyGroupIso
-infix:25 " ≅ᵍ " => MyGroupIsomorphic
-end MyGroupIso
+@[inherit_doc] infixl:25 " ≃ᵍ " => MyGroupIso
+@[inherit_doc] infix:25 " ≅ᵍ " => MyGroupIsomorphic
