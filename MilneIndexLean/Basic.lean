@@ -34,13 +34,16 @@ attribute [simp] MyGroup.mul_one MyGroup.mul_inv_cancel MyAddGroup.add_zero
 
 namespace MyGroup
 
-variable {G : Type u} [MyGroup G]
+variable {G : Type*} [MyGroup G]
 
 @[to_additive]
 theorem mul_right_cancel {a b c : G} (h : a * c = b * c) : a = b := by
   have h2 := congrArg (· * c⁻¹) h
   rw [mul_assoc, mul_assoc, mul_inv_cancel, mul_one, mul_one] at h2
   exact h2
+
+
+
 
 @[to_additive (attr := simp, grind =)]
 theorem mul_right_cancel_iff {a b c : G} : a * c = b * c ↔ a = b :=
@@ -84,9 +87,12 @@ theorem eq_inv_of_mul_eq_one_right (x y : G) (h : x * y = 1) : y = x⁻¹ := by
 
 /-- `(x * y)⁻¹ = y⁻¹ * x⁻¹`. -/
 @[to_additive neg_add_rev]
-theorem mul_inv_rev (x y : G) : (x * y)⁻¹ = y⁻¹ * x⁻¹ := by
+theorem mul_inv_rev {x y : G} : (x * y)⁻¹ = y⁻¹ * x⁻¹ := by
   apply (mul_right_cancel_iff (a := (x * y)⁻¹) (b := y⁻¹ * x⁻¹) (c := x * y)).mp
   rw [inv_mul_cancel, mul_assoc, ← mul_assoc x⁻¹, inv_mul_cancel, one_mul, inv_mul_cancel]
+
+
+
 
 /-- Left multiplication by `x` is a bijection `G → G`. -/
 theorem mulLeft_bijective (x : G) : Function.Bijective (fun a : G => x * a) := by
@@ -113,5 +119,12 @@ theorem mulRight_bijective (a : G) : Function.Bijective (fun x : G => x * a) := 
     intro b
     apply Exists.intro (b * a⁻¹)
     rw [mul_assoc, inv_mul_cancel, mul_one]
+
+
+
+@[to_additive]
+theorem inv_inv_cancel {a : G} : a⁻¹⁻¹ = a := by
+  apply mul_right_cancel (c:=a⁻¹)
+  simp
 
 end MyGroup

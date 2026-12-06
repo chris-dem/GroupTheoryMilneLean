@@ -24,7 +24,7 @@ variable {G : Type u}
 /-- The order of `a`: the least `n > 0` with `a ^ n = 1`, or `0` if there is no such `n`. -/
 noncomputable def orderOf (a : G) [MyGroup G] : ℕ := by
   classical
-  let A := {n : ℕ | n > 0 ∧ zpow a n = 1}
+  let A := {n : ℕ | n > 0 ∧  a^n = 1}
   exact if h : A.Nonempty then Nat.find h else 0
 
 /-- In a finite group, every element `a` satisfies `a ^ (n + 1) = 1` for some `n`. -/

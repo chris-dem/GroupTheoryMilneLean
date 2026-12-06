@@ -1,5 +1,5 @@
 import MilneIndexLean.Basic
-import Mathlib.Data.SetLike.Basic
+import Mathlib.Basic.SetLike.Basic
 
 /-!
 # Subgroups
@@ -89,7 +89,7 @@ def center (G : Type u) [MyGroup G] : MySubgroup G where
     rw [MyGroup.one_mul, MyGroup.mul_one]
 
 /-- `h ⊆ᶜ X`: the subgroup `h` is contained in the set `X`. -/
-def set_contains (h : MySubgroup G) (X : Set G) : Prop := h.carrier ⊆ X
+@[simp, grind] def set_contains (h : MySubgroup G) (X : Set G) : Prop := h.carrier ⊆ X
 
 @[inherit_doc] infix:80 " ⊆ᶜ " => MySubgroup.set_contains
 
