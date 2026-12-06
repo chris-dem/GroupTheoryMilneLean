@@ -203,6 +203,4 @@ theorem kleene_ext_is_generating_sub (X : Set G) : IsGenSet X ⟨X⟩ := by
           rw [hr.2] at hpp
           exact H.mul_mem hpp ih'
 
-example (X:Set G): ⟨X⟩.carrier = X✴ ∧ IsGenSet X ⟨X⟩ := by sorry
-
 end SetGroup
